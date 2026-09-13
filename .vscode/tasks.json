@@ -1,0 +1,45 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Mobile: repair Expo SDK 57 install",
+            "type": "shell",
+            "command": "npm.cmd",
+            "args": [
+                "install",
+                "--force",
+                "--include=optional"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Expo: start",
+            "type": "shell",
+            "command": "npm.cmd",
+            "args": [
+                "start"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Expo: typecheck",
+            "type": "shell",
+            "command": "npm.cmd",
+            "args": [
+                "run",
+                "typecheck"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$tsc"
+        }
+    ]
+}

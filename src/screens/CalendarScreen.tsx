@@ -1,0 +1,21 @@
+import { useEffect, useMemo, useState } from 'react'
+import { ActivityIndicator, Pressable, Text, View } from 'react-native'
+import { Screen } from '../components/Screen'
+import api from '../lib/api'
+import { colors, styles } from '../theme'
+
+const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+export default function CalendarScreen() {
+    const [month, setMonth] = useState(new Date()); const [events, setEvents] = useState<any[]>([]); const [selectedDay, setSelectedDay] = useState<number | null>(null); const [loading, setLoading] = useState(true)
+    const year = month.getFullYear(); const monthIndex = month.getMonth(); const daysInMonth = new Date(year, monthIndex + 1, 0).getDate(); const firstDay = new Date(year, monthIndex, 1).getDay()
+    useEffect(() => { setLoading(true); const start = `${year}-${String(monthIndex + 1).padStart(2, '0')}-01`; const end = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${daysInMonth}`; api.get(`/calendar?start=${start}&end=${end}`).then(({ data }) => setEvents(data.events || data.posts || data || [])).catch(() => setEvents([])).finally(() => setLoading(false)) }, [year, monthIndex, daysInMonth])
+    const eventsForDay = (day: number) => events.filter((event) => { const value = event.date || event.scheduledAt || event.createdAt; return value && new Date(value).getDate() === day && new Date(value).getMonth() === monthIndex && new Date(value).getFullYear() === year })
+    const selectedEvents = useMemo(() => selectedDay ? eventsForDay(selectedDay) : [], [selectedDay, events, monthIndex, year])
+    const cells = [...Array(firstDay).fill(null), ...Array.from({ length: daysInMonth }, (_, index) => index + 1)]
+    function move(delta: number) { setSelectedDay(null); setMonth(new Date(year, monthIndex + delta, 1)) }
+    return <Screen title="Content Calendar" subtitle="View and manage your scheduled content."><View style={[styles.card, { padding: 12 }]}><View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}><Pressable onPress={() => move(-1)} style={localStyles.arrow}><Text style={styles.heading}>‹</Text></Pressable><Text style={styles.heading}>{monthNames[monthIndex]} {year}</Text><Pressable onPress={() => move(1)} style={localStyles.arrow}><Text style={styles.heading}>›</Text></Pressable></View><View style={localStyles.grid}>{weekDays.map((day) => <Text key={day} style={localStyles.weekday}>{day}</Text>)}{cells.map((day, index) => <Pressable key={`${day}-${index}`} disabled={!day} onPress={() => setSelectedDay(day)} style={[localStyles.day, selectedDay === day && localStyles.selected]}><Text style={[styles.body, !day && { color: 'transparent' }]}>{day || 0}</Text>{day && eventsForDay(day).length > 0 ? <View style={localStyles.dot} /> : null}</Pressable>)}</View></View>{loading ? <ActivityIndicator color={colors.primary} /> : selectedDay ? <View style={styles.card}><Text style={styles.heading}>{monthNames[monthIndex]} {selectedDay}</Text>{selectedEvents.length ? selectedEvents.map((event: any) => <View key={event._id || event.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border }}><Text style={styles.body}>{event.title || event.content || 'Scheduled post'}</Text><Text style={styles.muted}>{event.status || 'scheduled'}</Text></View>) : <Text style={[styles.muted, { marginTop: 8 }]}>No content scheduled for this day.</Text>}</View> : <View style={styles.card}><Text style={styles.muted}>Select a day to view scheduled content.</Text></View>}</Screen>
+}
+
+const localStyles = { grid: { flexDirection: 'row' as const, flexWrap: 'wrap' as const }, weekday: { width: '14.28%' as `${number}%`, textAlign: 'center' as const, color: colors.muted, fontSize: 12, fontWeight: '700' as const, marginBottom: 7 }, day: { width: '14.28%' as `${number}%`, height: 46, alignItems: 'center' as const, justifyContent: 'center' as const, borderRadius: 8, marginBottom: 4 }, selected: { backgroundColor: colors.primarySoft }, dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.primary, marginTop: 2 }, arrow: { width: 34, height: 34, alignItems: 'center' as const, justifyContent: 'center' as const } }

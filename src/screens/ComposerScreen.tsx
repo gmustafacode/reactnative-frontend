@@ -1,0 +1,12 @@
+import { useState } from 'react'
+import { Alert, Pressable, Text, TextInput, View } from 'react-native'
+import { Screen } from '../components/Screen'
+import api from '../lib/api'
+import { colors, styles } from '../theme'
+
+export default function ComposerScreen() {
+    const [content, setContent] = useState(''); const [platform, setPlatform] = useState('linkedin'); const [loading, setLoading] = useState(false)
+    async function save() { if (!content.trim()) return Alert.alert('Add content', 'Write something before saving the post.'); setLoading(true); try { await api.post('/posts', { content: content.trim(), platforms: [platform], status: 'draft' }); setContent(''); Alert.alert('Saved', 'Your post was added to the queue.') } catch (error: any) { Alert.alert('Could not save', error.response?.data?.message || 'Please try again.') } finally { setLoading(false) } }
+    async function generate() { setLoading(true); try { const { data } = await api.post('/ai/generate', { prompt: content || 'Create a professional social media post', platform }); setContent(data.content || data.text || '') } catch (error: any) { Alert.alert('AI generation failed', error.response?.data?.message || 'Please try again.') } finally { setLoading(false) } }
+    return <Screen title="Composer" subtitle="Create, improve and queue content for your connected platforms."><View style={styles.card}><Text style={[styles.body, { fontWeight: '600', marginBottom: 8 }]}>Platform</Text><View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>{['linkedin', 'facebook', 'instagram', 'x'].map((item) => <Pressable key={item} onPress={() => setPlatform(item)} style={{ backgroundColor: platform === item ? colors.primary : colors.primarySoft, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 }}><Text style={{ color: platform === item ? '#fff' : colors.primary, textTransform: 'capitalize' }}>{item}</Text></Pressable>)}</View><TextInput value={content} onChangeText={setContent} placeholder="What do you want to share?" placeholderTextColor={colors.muted} multiline textAlignVertical="top" style={[styles.input, { minHeight: 170 }]} /><Pressable style={[styles.secondaryButton, { marginTop: 12 }]} onPress={generate} disabled={loading}><Text style={styles.secondaryButtonText}>{loading ? 'Working...' : 'Generate with AI'}</Text></Pressable><Pressable style={[styles.button, { marginTop: 10 }]} onPress={save} disabled={loading}><Text style={styles.buttonText}>Save to queue</Text></Pressable></View></Screen>
+}

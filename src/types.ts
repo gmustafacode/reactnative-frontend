@@ -1,0 +1,23 @@
+import { NavigatorScreenParams } from '@react-navigation/native'
+
+export type User = { id: string; name: string; email: string; image?: string }
+
+export type RootStackParamList = {
+    Login: undefined
+    Register: undefined
+    App: undefined
+    MainTabs: NavigatorScreenParams<AppTabParamList> | undefined
+    Analytics: undefined
+    Calendar: undefined
+    Queue: undefined
+    Settings: undefined
+    Connect: undefined
+    Automation: undefined
+}
+
+export type AppTabParamList = {
+    Dashboard: undefined
+    Composer: undefined
+    Connect: undefined
+    Settings: undefined
+}
