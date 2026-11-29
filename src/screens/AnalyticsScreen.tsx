@@ -62,7 +62,7 @@ export default function AnalyticsScreen() {
         try {
             const token = await AsyncStorage.getItem('token')
             if (!FileSystem.cacheDirectory) throw new Error('Mobile storage is unavailable.')
-            const filename = `socialsync-analytics-${period}.pdf`
+            const filename = `cortexai-analytics-${period}.pdf`
             const temporaryUri = `${FileSystem.cacheDirectory}${filename}`
             const download = await FileSystem.downloadAsync(`${api.defaults.baseURL}/analytics/export/pdf?period=${period}`, temporaryUri, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
             if (Platform.OS === 'android' && FileSystem.StorageAccessFramework) {

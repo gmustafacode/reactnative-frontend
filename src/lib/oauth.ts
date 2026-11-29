@@ -52,7 +52,7 @@ export async function startOAuthFlow(provider: OAuthProvider): Promise<OAuthResu
         )
     }
 
-    const redirectUri = makeRedirectUri({ path: '/auth/callback', scheme: 'socialsync' })
+    const redirectUri = makeRedirectUri({ path: '/auth/callback', scheme: 'cortexai' })
     const state = randomHex(16)
 
     const params = new URLSearchParams({

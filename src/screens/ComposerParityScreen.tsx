@@ -108,7 +108,7 @@ export default function ComposerParityScreen() {
     async function pickMedia() {
         const permission = await ImagePicker.requestMediaLibraryPermissionsAsync()
         if (!permission.granted) {
-            Alert.alert('Permission required', 'Allow SocialSync to access your photos and videos.')
+            Alert.alert('Permission required', 'Allow CortexAI to access your photos and videos.')
             return
         }
         const result = await ImagePicker.launchImageLibraryAsync({

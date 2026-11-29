@@ -109,7 +109,7 @@ export default function SettingsScreen() {
 
             <View style={styles.card}>
                 <Text style={styles.heading}>n8n webhook URL</Text>
-                <Text style={[styles.muted, { marginTop: 6, marginBottom: 10 }]}>Use this URL to trigger SocialSync from workflows.</Text>
+                <Text style={[styles.muted, { marginTop: 6, marginBottom: 10 }]}>Use this URL to trigger CortexAI from workflows.</Text>
                 <TextInput
                     value={prefs.webhookUrl || prefs.n8nWebhookUrl || ''}
                     onChangeText={(value) => setPrefs((current: any) => ({ ...current, webhookUrl: value }))}

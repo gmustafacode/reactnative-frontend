@@ -6,19 +6,39 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mobile-backend-omega.vercel.app/api",
+        "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "969981230260-md3cv9r6fbqao58ogpioj4iphbf335li.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GITHUB_CLIENT_ID": "Ov23liMK3vAoS86wByR1"
+      }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mobile-backend-omega.vercel.app/api",
+        "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "969981230260-md3cv9r6fbqao58ogpioj4iphbf335li.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GITHUB_CLIENT_ID": "Ov23liMK3vAoS86wByR1"
+      }
     },
     "apk": {
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mobile-backend-omega.vercel.app/api",
+        "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "969981230260-md3cv9r6fbqao58ogpioj4iphbf335li.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GITHUB_CLIENT_ID": "Ov23liMK3vAoS86wByR1"
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mobile-backend-omega.vercel.app/api",
+        "EXPO_PUBLIC_GOOGLE_CLIENT_ID": "969981230260-md3cv9r6fbqao58ogpioj4iphbf335li.apps.googleusercontent.com",
+        "EXPO_PUBLIC_GITHUB_CLIENT_ID": "Ov23liMK3vAoS86wByR1"
+      }
     }
   },
   "submit": {

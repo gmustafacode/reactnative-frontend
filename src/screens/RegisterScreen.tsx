@@ -75,7 +75,7 @@ export default function RegisterScreen({ navigation }: Props) {
                         <View style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}>
                             <MaterialCommunityIcons name="robot-outline" size={28} color="#fff" />
                         </View>
-                        <Text style={[styles.title, { marginTop: 8 }]}>SocialSync</Text>
+                        <Text style={[styles.title, { marginTop: 8 }]}>CortexAI</Text>
                         <Text style={[styles.muted, { marginTop: 2, textAlign: 'center' }]}>AI-powered social media management</Text>
                     </View>
                     <View style={styles.card}>

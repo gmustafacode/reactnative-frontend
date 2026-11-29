@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "SocialSync",
-    "slug": "socialsync-mobile",
+    "name": "CortexAI",
+    "slug": "cortexai-mobile",
     "version": "1.0.0",
-    "scheme": "socialsync",
+    "scheme": "cortexai",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "assetBundlePatterns": [
       "**/*"
     ],
     "android": {
-      "package": "com.socialsync.mobile",
+      "package": "com.cortexai.mobile",
       "intentFilters": [
         {
           "action": "VIEW",
           "data": [
             {
-              "scheme": "socialsync",
+              "scheme": "cortexai",
               "host": "auth",
               "pathPrefix": "/callback"
             }
@@ -29,7 +29,7 @@
       ]
     },
     "ios": {
-      "bundleIdentifier": "com.socialsync.mobile",
+      "bundleIdentifier": "com.cortexai.mobile",
       "infoPlist": {
         "LSApplicationQueriesSchemes": [
           "linkedin",
@@ -44,12 +44,13 @@
     },
     "extra": {
       "eas": {
-        "projectId": "60b188c0-2ad1-4823-b366-9bc2685a9c7c"
+        "projectId": "69322186-c7c5-43d4-9048-2693fa5997d1"
       }
     },
     "plugins": [
       "expo-secure-store",
       "expo-web-browser"
-    ]
+    ],
+    "owner": "coderlog"
   }
 }

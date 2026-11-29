@@ -24,14 +24,14 @@ class AppErrorBoundary extends Component<PropsWithChildren, ErrorBoundaryState> 
     }
 
     componentDidCatch(error: Error, info: ErrorInfo) {
-        console.error('SocialSync startup error', error, info)
+        console.error('CortexAI startup error', error, info)
     }
 
     render() {
         if (!this.state.error) return this.props.children
 
         return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
-            <Text style={{ color: colors.danger, fontSize: 20, fontWeight: '700', textAlign: 'center' }}>SocialSync could not start</Text>
+            <Text style={{ color: colors.danger, fontSize: 20, fontWeight: '700', textAlign: 'center' }}>CortexAI could not start</Text>
             <Text style={{ color: colors.muted, marginTop: 12, textAlign: 'center' }}>{this.state.error.message}</Text>
         </View>
     }
