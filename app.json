@@ -1,31 +1,55 @@
 {
-    "expo": {
-        "name": "SocialSync",
-        "slug": "socialsync-mobile",
-        "version": "1.0.0",
-        "scheme": "socialsync",
-        "orientation": "portrait",
-        "userInterfaceStyle": "light",
-        "splash": {
-            "resizeMode": "contain",
-            "backgroundColor": "#f7f8fa"
-        },
-        "assetBundlePatterns": [
-            "**/*"
-        ],
-        "android": {
-            "package": "com.socialsync.mobile"
-        },
-        "ios": {
-            "bundleIdentifier": "com.socialsync.mobile",
-            "infoPlist": {
-                "LSApplicationQueriesSchemes": [
-                    "linkedin",
-                    "fb",
-                    "instagram",
-                    "twitter"
-                ]
+  "expo": {
+    "name": "SocialSync",
+    "slug": "socialsync-mobile",
+    "version": "1.0.0",
+    "scheme": "socialsync",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.socialsync.mobile",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "socialsync",
+              "host": "auth",
+              "pathPrefix": "/callback"
             }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
-    }
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.socialsync.mobile",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "linkedin",
+          "fb",
+          "instagram",
+          "twitter"
+        ]
+      },
+      "associatedDomains": [
+        "applinks:yourdomain.com"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "60b188c0-2ad1-4823-b366-9bc2685a9c7c"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser"
+    ]
+  }
 }

@@ -1,6 +1,14 @@
 import { NavigatorScreenParams } from '@react-navigation/native'
 
-export type User = { id: string; name: string; email: string; image?: string }
+export type User = {
+    id: string;
+    name: string;
+    email: string;
+    image?: string;
+    providers?: Array<{ provider: 'email' | 'google' | 'github'; providerId: string }>
+}
+
+export type AuthProvider = 'email' | 'google' | 'github';
 
 export type RootStackParamList = {
     Login: undefined
