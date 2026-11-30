@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Alert, Image, Platform, Pressable, Text, TextInput, View } from 'react-native'
+import { Alert, Image, Linking, Platform, Pressable, Text, TextInput, View } from 'react-native'
 import * as ImagePicker from 'expo-image-picker'
 import * as DocumentPicker from 'expo-document-picker'
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 import { Screen } from '../components/Screen'
 import api from '../lib/api'
 import { colors, styles } from '../theme'
+import { useNavigation } from '@react-navigation/native'
 
 type Mode = 'ai' | 'manual'
 type Format = 'text' | 'image' | 'article' | 'document' | 'video'
@@ -16,6 +17,7 @@ const formats: Format[] = ['text', 'image', 'article', 'document', 'video']
 const fallbackTopics = ['The shift from manual social posting to autonomous AI agents', 'Why AI governance matters before scaling cloud infrastructure', 'Architecture patterns modern engineering teams are adopting']
 
 export default function ComposerParityScreen() {
+    const navigation = useNavigation()
     const [step, setStep] = useState(0)
     const [mode, setMode] = useState<Mode>('ai')
     const [niche, setNiche] = useState('AI & Autonomous Agents')
@@ -103,6 +105,23 @@ export default function ComposerParityScreen() {
         const nextTime = pickerMode === 'time' ? value : scheduledTime
         setScheduledFor(formatScheduledValue(nextDate, nextTime))
         if (Platform.OS === 'android') setPickerMode(null)
+    }
+
+    function handleLinkedInReauthRequired() {
+        Alert.alert(
+            'LinkedIn Connection Expired',
+            'Your LinkedIn connection has expired. Please reconnect your LinkedIn account to continue publishing.',
+            [
+                { text: 'Cancel', style: 'cancel' },
+                {
+                    text: 'Reconnect LinkedIn',
+                    onPress: () => {
+                        // Navigate to the Connect screen in MainTabs with reconnect param
+                        (navigation as any).navigate('MainTabs', { screen: 'Connect', params: { reconnectLinkedIn: true } })
+                    }
+                }
+            ]
+        )
     }
 
     async function pickMedia() {
@@ -198,7 +217,26 @@ export default function ComposerParityScreen() {
             }
             Alert.alert('Success', publishMode === 'now' ? 'Post published.' : publishMode === 'schedule' ? 'Post scheduled.' : 'Post added to queue.')
             reset()
-        } catch (error: any) { Alert.alert('Publishing failed', error.response?.data?.message || 'Please try again.') } finally { setBusy(false) }
+        } catch (error: any) {
+            const backendMsg = error.response?.data?.message || 'Publishing failed.';
+            const backendErr = error.response?.data?.error;
+            const errorCode = error.response?.data?.code;
+
+            // Handle LinkedIn reauth required error
+            if (errorCode === 'LINKEDIN_REAUTH_REQUIRED') {
+                handleLinkedInReauthRequired()
+                setBusy(false)
+                return
+            }
+
+            let detail = '';
+            if (backendErr) {
+                detail = typeof backendErr === 'string'
+                    ? backendErr
+                    : (backendErr.message || backendErr.code || JSON.stringify(backendErr));
+            }
+            Alert.alert('Publishing failed', detail ? `${backendMsg}\n\n${detail}` : backendMsg);
+        } finally { setBusy(false) }
     }
 
     function reset() {

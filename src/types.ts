@@ -26,6 +26,6 @@ export type RootStackParamList = {
 export type AppTabParamList = {
     Dashboard: undefined
     Composer: undefined
-    Connect: undefined
+    Connect: { reconnectLinkedIn?: boolean } | undefined
     Settings: undefined
 }

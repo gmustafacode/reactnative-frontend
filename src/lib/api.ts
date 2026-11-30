@@ -2,7 +2,7 @@ import axios from 'axios'
 import * as SecureStore from 'expo-secure-store'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
-const DEPLOYED_API_URL = 'https://newproject-chi-gold.vercel.app/api'
+const DEPLOYED_API_URL = 'https://mobile-backend-omega.vercel.app/api'
 export const BASE_API_URL = process.env.EXPO_PUBLIC_API_URL || DEPLOYED_API_URL
 export const API_URL = BASE_API_URL
 
@@ -48,9 +48,16 @@ api.interceptors.request.use(async (config) => {
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
+        // Only clear the user session token when the backend actually reports
+        // the CortexAI session itself is invalid. 401s caused by social-platform
+        // reauth (e.g. LinkedIn LINKEDIN_REAUTH_REQUIRED) must NOT log the user out.
         if (error.response?.status === 401) {
-            await clearTokens()
-            unauthorizedHandler?.()
+            const data = error.response?.data
+            const isSocialReauth = data?.code === 'LINKEDIN_REAUTH_REQUIRED' || data?.requiresReconnect === true
+            if (!isSocialReauth) {
+                await clearTokens()
+                unauthorizedHandler?.()
+            }
         }
         return Promise.reject(error)
     },

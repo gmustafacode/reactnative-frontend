@@ -6,6 +6,8 @@ import * as WebBrowser from 'expo-web-browser'
 import { Screen } from '../components/Screen'
 import api, { API_URL } from '../lib/api'
 import { colors, styles } from '../theme'
+import { useRoute, RouteProp } from '@react-navigation/native'
+import { AppTabParamList } from '../types'
 
 const platforms = [
     { id: 'linkedin', label: 'LinkedIn', description: 'Share professional content and grow your B2B network.' },
@@ -15,15 +17,31 @@ const platforms = [
 ]
 
 export default function ConnectScreen() {
+    const route = useRoute<RouteProp<AppTabParamList, 'Connect'>>()
     const [accounts, setAccounts] = useState<any[]>([])
     const [facebookPages, setFacebookPages] = useState<any[]>([])
     const [pageTarget, setPageTarget] = useState('')
     const [syncingPages, setSyncingPages] = useState(false)
     const [loading, setLoading] = useState(true)
+
+    // Check if we need to auto-reconnect LinkedIn
+    const needsLinkedInReconnect = route.params?.reconnectLinkedIn === true
+
     async function loadPages() { try { const { data } = await api.get('/social/facebook/pages'); setFacebookPages(data.pages || []) } catch { setFacebookPages([]) } }
     async function load() { try { const { data } = await api.get('/social/accounts'); const list = Array.isArray(data) ? data : []; setAccounts(list); if (list.some((item: any) => item.platform === 'facebook')) await loadPages() } catch { Alert.alert('Could not load accounts', 'Check the backend connection.') } finally { setLoading(false) } }
     useEffect(() => { load() }, [])
     useFocusEffect(useCallback(() => { load(); return undefined }, []))
+
+    // Auto-initiate LinkedIn reconnect if needed
+    useEffect(() => {
+        if (needsLinkedInReconnect) {
+            // Small delay to allow screen to mount
+            const timer = setTimeout(() => {
+                connect('linkedin')
+            }, 500)
+            return () => clearTimeout(timer)
+        }
+    }, [needsLinkedInReconnect])
     async function syncPages() { setSyncingPages(true); try { const payload = pageTarget.trim() ? { pageUrl: pageTarget.trim() } : {}; const { data } = await api.post('/social/facebook/sync-pages', payload); const pages = data.pages || []; setFacebookPages(pages); if (!pages.length) Alert.alert('No Facebook pages found', 'Confirm that this Facebook account has Page access and that the Meta app has pages_show_list permission.'); else { setPageTarget(''); Alert.alert('Pages synced', `${pages.length} Facebook page(s) found.`) } } catch (error: any) { Alert.alert('Facebook sync failed', error.response?.data?.message || error.response?.data?.facebookError || 'Check Facebook permissions and try again.') } finally { setSyncingPages(false) } }
     async function connect(platform: string) {
         try {
